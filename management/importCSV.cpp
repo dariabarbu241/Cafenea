@@ -64,28 +64,32 @@ void importProduse(Cafenea &cafenea)
     while (getline(file, line))
     {
         stringstream ss(line);
-        string nume, categorie, pretStr;
+        string nume, categorie, pretStr, cantitateStr;
 
         getline(ss, nume, ',');
         getline(ss, categorie, ',');
         getline(ss, pretStr, ',');
+        getline(ss, cantitateStr, ',');
 
         double pret = 0.0;
+        int cantitate = 0;
         try
         {
             pret = stod(pretStr);
+            cantitate = stoi(cantitateStr);
         }
         catch (const std::invalid_argument &e)
         {
             cout << "Eroare: " << e.what() << ". Valoarea primită: " << pretStr << endl;
         }
 
-        cafenea.getPreturi()[nume] = pret; // Adaugă prețul în map
+        cafenea.getPreturi()[nume] = pret;   // Adaugă prețul în map
+        cafenea.getStoc()[nume] = cantitate; // Adaugă cantitatea în map
 
         // Folosim factory
         try
         {
-            Produs produs = *ProdusFactory::creeazaProdus(categorie, nume, pret);
+            Produs produs = *ProdusFactory::creeazaProdus(categorie, nume, pret, cantitate);
             produse.push_back(produs); // Adăugăm produsul direct în vector
         }
         catch (const invalid_argument &e)
@@ -115,28 +119,30 @@ void importComenzi(Cafenea &cafenea)
     {
         stringstream ss(line);
         string numeClient;
+        string data;
 
         // Citește numele clientului
         getline(ss, numeClient, ',');
+        getline(ss, data, ',');
 
         // Vector de produse pentru fiecare comandă
         vector<Produs> produse;
 
         // Citește produsele
-        string produsNume;
-        while (getline(ss, produsNume, ','))
+        string produs;
+        while (getline(ss, produs, ','))
         {
-            // Exemplu de logică: determină categoria pe baza numelui produsului (se poate extinde)
             string categorie;
-            if (produsNume.find("Cafea") != string::npos)
+            if (produs.find("Cafea") >= 0 && produs.find("Cafea") < produs.size())
             {
                 categorie = "Cafea";
             }
-            else if (produsNume.find("Ceai") != string::npos)
+            else if (produs.find("Ceai") >= 0 && produs.find("Ceai") < produs.size())
             {
                 categorie = "Ceai";
             }
-            else if (produsNume.find("Prajitura") != string::npos || produsNume.find("Briosa") != string::npos)
+            else if ((produs.find("Prajitura") >= 0 && produs.find("Prajitura") < produs.size()) ||
+                     (produs.find("Briosa") >= 0 && produs.find("Briosa") < produs.size()))
             {
                 categorie = "Desert";
             }
@@ -146,16 +152,22 @@ void importComenzi(Cafenea &cafenea)
             }
 
             double pret = 0.0;
-            if (cafenea.getPreturi().find(produsNume) != cafenea.getPreturi().end())
+            if (cafenea.getPreturi().find(produs) != cafenea.getPreturi().end())
             {
-                pret = cafenea.getPreturi()[produsNume]; // Pret specific pentru produs
+                pret = cafenea.getPreturi()[produs]; // pret specific pentru produs
+            }
+
+            int cantitate = 0;
+            if (cafenea.getStoc().find(produs) != cafenea.getStoc().end())
+            {
+                cantitate = cafenea.getStoc()[produs]; // aantitate specifica pentru produs
             }
 
             try
-            {   
+            {
                 // Folosim factory pentru a crea produsul
-                Produs produs = *ProdusFactory::creeazaProdus(categorie, produsNume, pret);
-                produse.push_back(produs); // Adăugăm produsul direct în vector
+                Produs p = *ProdusFactory::creeazaProdus(categorie, produs, pret, cantitate);
+                produse.push_back(p); // Adăugăm produsul direct în vector
             }
             catch (const invalid_argument &e)
             {
@@ -164,8 +176,13 @@ void importComenzi(Cafenea &cafenea)
         }
 
         // Creez comanda folosind numele clientului și vectorul de produse
-        Comanda comanda(numeClient, produse);
-        comenzi.push_back(comanda); // Adăugăm comanda în vector
+        Comanda comanda(numeClient, data, produse);
+        double pretTotal = comanda.getPretTotal();
+        if (pretTotal > 0)
+        {
+            cafenea.getProfitPeZi()[data] += pretTotal; // adaug la profitul pe zi
+        }
+        comenzi.push_back(comanda); // adaug comanda in vector
     }
 
     file.close();

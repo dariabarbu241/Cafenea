@@ -6,7 +6,7 @@ class Ceai: public Produs{
     private:
         bool zahar; //extra zahar sau nu
     public:
-        Ceai(string nume, string tip, double pret): Produs(nume, "Ceai", pret)
+        Ceai(string nume, string tip, double pret, int cantitate): Produs(nume, "Ceai", pret, cantitate)
         {
             this->zahar = zahar;
         }

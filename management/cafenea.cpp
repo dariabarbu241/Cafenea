@@ -12,15 +12,16 @@ class Cafenea
 {
 private:
     string oras;
-    vector<Angajat> angajati;  // Vector de obiecte Angajat
-    vector<Produs> produse;    // Vector de obiecte Produs
-    vector<Comanda> comenzi;   // Vector de obiecte Comanda
+    vector<Angajat> angajati;  // vector de angajati
+    vector<Produs> produse;    // vector de produse
+    vector<Comanda> comenzi;   // vector de comenzi
     map<string, double> preturi;
-
+    map<string, int> stoc;
+    map<string, double> profitPeZi;
 public:
     Cafenea(string nume)
     {
-        this->oras = nume;  // Aici presupun că vrei să atribui orașul primit ca parametru
+        this->oras = nume;  //atribui orașul primit ca parametru
     }
 
     void setAngajati(vector<Angajat> angajati)
@@ -60,17 +61,17 @@ public:
 
     void adaugaAngajat(Angajat angajat)
     {
-        angajati.push_back(angajat);  // Adăugăm direct obiectul în vector
+        angajati.push_back(angajat);  // adaug in vector
     }
 
     void adaugaProdus(Produs produs)
     {
-        produse.push_back(produs);  // Adăugăm direct obiectul în vector
+        produse.push_back(produs);  // adaug in vector
     }
 
     void adaugaComanda(Comanda comanda)
     {
-        comenzi.push_back(comanda);  // Adăugăm direct obiectul în vector
+        comenzi.push_back(comanda);  // adaug in vector
     }
 
     void stergeAngajat(string nume)
@@ -97,13 +98,41 @@ public:
         }
     }
 
+    void afisareProfitPeZi()
+    {
+        for (auto const& x : profitPeZi)
+        {
+            cout << "Data: " << x.first << " Profit: " << x.second << endl;
+        }
+    }
+
     void setPreturi(map<string, double> preturi)
     {
         this->preturi = preturi;
     }
 
+    void setStoc(map<string, int> stoc)
+    {
+        this->stoc = stoc;
+    } 
+
+    void setProfitPeZi(map<string, double> profitPeZi)
+    {
+        this->profitPeZi = profitPeZi;
+    }  
+
     map<string, double>&getPreturi()
     {
         return preturi;
+    }
+
+    map<string, int>&getStoc()
+    {
+        return stoc;
+    }
+
+    map<string, double>&getProfitPeZi()
+    {
+        return profitPeZi;
     }
 };

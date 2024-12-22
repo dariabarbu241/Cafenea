@@ -10,11 +10,13 @@ private:
     string numeClient;
     vector<Produs> produse;  // Vector de produse direct (fără unique_ptr)
     double pretTotal = 0;
+    string data;
 
 public:
-    Comanda(string numeClient, vector<Produs> produse)
+    Comanda(string numeClient, string data, vector<Produs> produse)
     {
         this->numeClient = numeClient;
+        this->data = data;
         this->produse = produse;
         for (int i = 0; i < produse.size(); i++)
         {
@@ -31,6 +33,7 @@ public:
             produse[i].afisare();  // Accesăm produsul direct
         }
         cout << "Pret total: " << pretTotal << endl;
+        cout << "Data: " << data << endl;
     }
 
     string getNumeClient()

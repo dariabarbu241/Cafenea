@@ -11,6 +11,6 @@ int main()
     importAngajati(cafenea);
     importProduse(cafenea);
     importComenzi(cafenea);
-    cafenea.afisare();
+    cafenea.afisareProfitPeZi();
     return 0;
 }

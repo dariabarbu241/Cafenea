@@ -6,7 +6,7 @@ class Desert: public Produs{
     private:
         string temp;//desert rece sau cald
     public:
-        Desert(string nume, string tip, double pret): Produs(nume, "Desert", pret)
+        Desert(string nume, string tip, double pret, int cantitate): Produs(nume, "Desert", pret, cantitate)
         {
             this->temp = temp;
         }
