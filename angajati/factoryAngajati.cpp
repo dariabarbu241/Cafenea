@@ -7,7 +7,6 @@ using namespace std;
 
 class AngajatFactory {
 public:
-    // Modificare funcție pentru a returna obiecte direct, nu pointere
     static Angajat* creeazaAngajat(const string& nume, const string& functie,
                                     const string& ora_inceput, const string& ora_sfarsit) {
         if (functie == "Barista") {

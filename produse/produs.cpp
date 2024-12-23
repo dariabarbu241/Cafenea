@@ -2,6 +2,7 @@
 #include <string>
 using namespace std;
 
+#pragma once
 class Produs
 {
 private:

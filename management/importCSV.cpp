@@ -27,17 +27,16 @@ void importAngajati(Cafenea &cafenea)
         stringstream ss(line);
         string nume, functie, ora_inceput, ora_sfarsit;
 
-        // Citirea fiecarui camp din linia CSV
         getline(ss, nume, ',');
         getline(ss, functie, ',');
         getline(ss, ora_inceput, ',');
         getline(ss, ora_sfarsit, ',');
 
-        // Folosirea Factory pentru a crea angajatul în funcție de funcție
+        // folosesc Factory pentru a crea angajatii dupa functie
         try
         {
             Angajat angajat = *AngajatFactory::creeazaAngajat(nume, functie, ora_inceput, ora_sfarsit);
-            angajati.push_back(angajat); // Adăugăm angajatul direct în vector
+            angajati.push_back(angajat);
         }
         catch (const invalid_argument &e)
         {
@@ -46,7 +45,7 @@ void importAngajati(Cafenea &cafenea)
     }
 
     file.close();
-    cafenea.setAngajati(angajati); // Adăugăm angajații în cafenea
+    cafenea.setAngajati(angajati);
 }
 
 void importProduse(Cafenea &cafenea)
@@ -80,17 +79,17 @@ void importProduse(Cafenea &cafenea)
         }
         catch (const std::invalid_argument &e)
         {
-            cout << "Eroare: " << e.what() << ". Valoarea primită: " << pretStr << endl;
+            cout << "Eroare: " << e.what() << ". Valoarea primita: " << pretStr << endl;
         }
 
-        cafenea.getPreturi()[nume] = pret;   // Adaugă prețul în map
-        cafenea.getStoc()[nume] = cantitate; // Adaugă cantitatea în map
+        cafenea.getPreturi()[nume] = pret;   // adaug prețul în map
+        cafenea.getStoc()[nume] = cantitate; // adaug cantitatea în map
 
         // Folosim factory
         try
         {
             Produs produs = *ProdusFactory::creeazaProdus(categorie, nume, pret, cantitate);
-            produse.push_back(produs); // Adăugăm produsul direct în vector
+            produse.push_back(produs);
         }
         catch (const invalid_argument &e)
         {
@@ -99,7 +98,7 @@ void importProduse(Cafenea &cafenea)
     }
 
     file.close();
-    cafenea.setProduse(produse); // Adăugăm produsele în cafenea
+    cafenea.setProduse(produse);
 }
 
 void importComenzi(Cafenea &cafenea)
@@ -113,7 +112,7 @@ void importComenzi(Cafenea &cafenea)
         return;
     }
 
-    vector<Comanda> comenzi; // Vector pentru a stoca comenzile
+    vector<Comanda> comenzi; // vector pentru a stoca comenzile
 
     while (getline(file, line))
     {
@@ -121,14 +120,12 @@ void importComenzi(Cafenea &cafenea)
         string numeClient;
         string data;
 
-        // Citește numele clientului
         getline(ss, numeClient, ',');
         getline(ss, data, ',');
 
-        // Vector de produse pentru fiecare comandă
+        // vector de produse pentru fiecare comandă
         vector<Produs> produse;
 
-        // Citește produsele
         string produs;
         while (getline(ss, produs, ','))
         {
@@ -141,14 +138,13 @@ void importComenzi(Cafenea &cafenea)
             {
                 categorie = "Ceai";
             }
-            else if ((produs.find("Prajitura") >= 0 && produs.find("Prajitura") < produs.size()) ||
-                     (produs.find("Briosa") >= 0 && produs.find("Briosa") < produs.size()))
+            else if ((produs.find("Desert") >= 0 && produs.find("Desert") < produs.size()))
             {
                 categorie = "Desert";
             }
             else
             {
-                categorie = "Snack"; // Default, ajustabil
+                categorie = "Snack";
             }
 
             double pret = 0.0;
@@ -160,14 +156,14 @@ void importComenzi(Cafenea &cafenea)
             int cantitate = 0;
             if (cafenea.getStoc().find(produs) != cafenea.getStoc().end())
             {
-                cantitate = cafenea.getStoc()[produs]; // aantitate specifica pentru produs
+                cantitate = cafenea.getStoc()[produs]; // cantitate specifica pentru produs
             }
 
             try
             {
-                // Folosim factory pentru a crea produsul
+                // folosesc factory pentru a crea produsul
                 Produs p = *ProdusFactory::creeazaProdus(categorie, produs, pret, cantitate);
-                produse.push_back(p); // Adăugăm produsul direct în vector
+                produse.push_back(p);
             }
             catch (const invalid_argument &e)
             {
@@ -175,16 +171,22 @@ void importComenzi(Cafenea &cafenea)
             }
         }
 
-        // Creez comanda folosind numele clientului și vectorul de produse
+        // creez comanda folosind numele clientului și vectorul de produse
         Comanda comanda(numeClient, data, produse);
         double pretTotal = comanda.getPretTotal();
-        if (pretTotal > 0)
+
+        cafenea.getNrComenzi()[numeClient]++;
+        if(cafenea.getNrComenzi()[numeClient] > 5)
         {
-            cafenea.getProfitPeZi()[data] += pretTotal; // adaug la profitul pe zi
+            cout << numeClient << " este client fidel" << endl;
+            pretTotal = pretTotal / 2; //reducere de 50% pentru clientii fideli
         }
+
+        cafenea.getProfitPeZi()[data] += pretTotal; // adaug la profitul pe zi
         comenzi.push_back(comanda); // adaug comanda in vector
+
     }
 
     file.close();
-    cafenea.setComenzi(comenzi); // Adăugăm comenzile în cafenea
+    cafenea.setComenzi(comenzi); // adaug comenzile in cafenea
 }

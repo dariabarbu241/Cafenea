@@ -20,7 +20,7 @@ public:
         this->produse = produse;
         for (int i = 0; i < produse.size(); i++)
         {
-            pretTotal += produse[i].getPret();  // Accesăm produsul direct
+            pretTotal += produse[i].getPret();  
         }
     }
 

@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include "produs.cpp"
 using namespace std;
 
 class Cafea: public Produs

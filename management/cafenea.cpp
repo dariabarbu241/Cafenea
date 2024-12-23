@@ -18,10 +18,14 @@ private:
     map<string, double> preturi;
     map<string, int> stoc;
     map<string, double> profitPeZi;
+    map<string, int> nrComenzi;
 public:
-    Cafenea(string nume)
+    Cafenea() {
+        
+    }
+    Cafenea(string oras)
     {
-        this->oras = nume;  //atribui orașul primit ca parametru
+        this->oras = oras;  //atribui orașul primit ca parametru
     }
 
     void setAngajati(vector<Angajat> angajati)
@@ -106,6 +110,11 @@ public:
         }
     }
 
+    void setNrComenzi(map<string, int> nrComenzi)
+    {
+        this->nrComenzi = nrComenzi;
+    }
+
     void setPreturi(map<string, double> preturi)
     {
         this->preturi = preturi;
@@ -135,4 +144,30 @@ public:
     {
         return profitPeZi;
     }
+
+    map<string, int>&getNrComenzi()
+    {
+        return nrComenzi;
+    }
+
+    string getOras()
+    {
+        return oras;
+    }
+    vector<Angajat>&getAngajati()
+    {
+        return angajati;
+    }
+    Angajat findAngajat(string nume)
+    {
+        for (int i = 0; i < angajati.size(); i++)
+        {
+            if (angajati[i].getNume() == nume)
+            {
+                return angajati[i];
+            }
+        }
+        throw invalid_argument("Angajatul nu exista!");
+    }
+
 };
