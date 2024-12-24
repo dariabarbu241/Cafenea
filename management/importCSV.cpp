@@ -178,7 +178,6 @@ void importComenzi(Cafenea &cafenea)
         cafenea.getNrComenzi()[numeClient]++;
         if(cafenea.getNrComenzi()[numeClient] > 5)
         {
-            cout << numeClient << " este client fidel" << endl;
             pretTotal = pretTotal / 2; //reducere de 50% pentru clientii fideli
         }
 

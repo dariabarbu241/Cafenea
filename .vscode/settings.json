@@ -4,6 +4,7 @@
         "vector": "cpp",
         "type_traits": "cpp",
         "iostream": "cpp",
-        "ostream": "cpp"
+        "ostream": "cpp",
+        "xstring": "cpp"
     }
 }

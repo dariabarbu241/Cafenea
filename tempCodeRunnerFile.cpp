@@ -1,0 +1,1 @@
+ afiseazaMeniuPrincipal(cafenele);

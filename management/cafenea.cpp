@@ -38,9 +38,18 @@ public:
         this->produse = produse;
     }
 
+    vector<Produs>&getProduse()
+    {
+        return produse;
+    }
     void setComenzi(vector<Comanda> comenzi)
     {
         this->comenzi = comenzi;
+    }
+
+    vector<Comanda>&getComenzi()
+    {
+        return comenzi;
     }
 
     void afisare()
@@ -100,6 +109,7 @@ public:
                 return;
             }
         }
+        stoc.erase(nume);
     }
 
     void afisareProfitPeZi()

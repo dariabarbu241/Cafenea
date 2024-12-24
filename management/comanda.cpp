@@ -55,4 +55,9 @@ public:
     {
         return pretTotal;
     }
+
+    void setPretTotal(double pretTotal)
+    {
+        this->pretTotal = pretTotal;
+    }
 };
