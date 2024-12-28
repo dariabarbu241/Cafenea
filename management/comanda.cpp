@@ -8,7 +8,7 @@ class Comanda
 {
 private:
     string numeClient;
-    vector<Produs> produse;  // Vector de produse direct (fără unique_ptr)
+    vector<Produs> produse;  // vector de produse
     double pretTotal = 0;
     string data;
 

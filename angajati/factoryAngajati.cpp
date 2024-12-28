@@ -7,14 +7,14 @@ using namespace std;
 
 class AngajatFactory {
 public:
-    static Angajat* creeazaAngajat(const string& nume, const string& functie,
+    static Angajat* creeazaAngajat(const string& nume, const string& functie, const string& data,
                                     const string& ora_inceput, const string& ora_sfarsit) {
         if (functie == "Barista") {
-            return new Barista(nume, ora_inceput, ora_sfarsit);
+            return new Barista(nume, data, ora_inceput, ora_sfarsit);
         } else if (functie == "Ospatar") {
-            return new Ospatar(nume, ora_inceput, ora_sfarsit);
+            return new Ospatar(nume, data, ora_inceput, ora_sfarsit);
         } else if (functie == "Manager") {
-            return new Manager(nume, ora_inceput, ora_sfarsit);
+            return new Manager(nume, data, ora_inceput, ora_sfarsit);
         } else {
             throw invalid_argument("Tip necunoscut de angajat: " + functie);
         }

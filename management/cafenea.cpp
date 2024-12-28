@@ -3,6 +3,7 @@
 #include "../angajati/angajat.cpp"
 #include "../produse/produs.cpp"
 #include "comanda.cpp"
+#include "../management/eveniment.cpp"
 #include <map>
 #include <sstream>
 #include <vector>
@@ -19,6 +20,7 @@ private:
     map<string, int> stoc;
     map<string, double> profitPeZi;
     map<string, int> nrComenzi;
+    map<string, Eveniment> evenimente;
 public:
     Cafenea() {
         
@@ -180,4 +182,8 @@ public:
         throw invalid_argument("Angajatul nu exista!");
     }
 
+    map<string, Eveniment>&getEvenimente()
+    {
+        return evenimente;
+    }
 };

@@ -25,17 +25,18 @@ void importAngajati(Cafenea &cafenea)
     while (getline(file, line))
     {
         stringstream ss(line);
-        string nume, functie, ora_inceput, ora_sfarsit;
+        string nume, functie, data, ora_inceput, ora_sfarsit;
 
         getline(ss, nume, ',');
         getline(ss, functie, ',');
+        getline(ss, data, ',');
         getline(ss, ora_inceput, ',');
         getline(ss, ora_sfarsit, ',');
 
         // folosesc Factory pentru a crea angajatii dupa functie
         try
         {
-            Angajat angajat = *AngajatFactory::creeazaAngajat(nume, functie, ora_inceput, ora_sfarsit);
+            Angajat angajat = *AngajatFactory::creeazaAngajat(nume, functie, data, ora_inceput, ora_sfarsit);
             angajati.push_back(angajat);
         }
         catch (const invalid_argument &e)
@@ -176,16 +177,50 @@ void importComenzi(Cafenea &cafenea)
         double pretTotal = comanda.getPretTotal();
 
         cafenea.getNrComenzi()[numeClient]++;
-        if(cafenea.getNrComenzi()[numeClient] > 5)
+        if (cafenea.getNrComenzi()[numeClient] > 5)
         {
-            pretTotal = pretTotal / 2; //reducere de 50% pentru clientii fideli
+            pretTotal = pretTotal / 2; // reducere de 50% pentru clientii fideli
         }
 
         cafenea.getProfitPeZi()[data] += pretTotal; // adaug la profitul pe zi
-        comenzi.push_back(comanda); // adaug comanda in vector
-
+        comenzi.push_back(comanda);                 // adaug comanda in vector
     }
 
     file.close();
     cafenea.setComenzi(comenzi); // adaug comenzile in cafenea
+}
+
+void importEvenimente(Cafenea &cafenea)
+{
+    ifstream file("evenimente.csv");
+    string line;
+
+    if (!file.is_open())
+    {
+        cout << "Nu am putut deschide fisierul!" << endl;
+        return;
+    }
+
+    while (getline(file, line))
+    {
+        stringstream ss(line);
+        string numeEveniment, data, nrParticipantiStr, invitatiSpeciali, costuriStr, pretBiletStr;
+
+        getline(ss, numeEveniment, ',');
+        getline(ss, data, ',');
+        getline(ss, nrParticipantiStr, ',');
+        getline(ss, invitatiSpeciali, ',');
+        getline(ss, costuriStr, ',');
+        getline(ss, pretBiletStr, ',');
+
+        int nrParticipanti = stoi(nrParticipantiStr);
+        double costuri = stod(costuriStr);
+        double pretBilet = stod(pretBiletStr);
+
+        Eveniment eveniment(numeEveniment, data, nrParticipanti, invitatiSpeciali, costuri, pretBilet);
+        // adaugam evenimentul in map
+        cafenea.getEvenimente()[numeEveniment] = eveniment;
+    }
+
+    file.close();
 }

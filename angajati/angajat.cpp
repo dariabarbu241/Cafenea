@@ -8,14 +8,16 @@ private://am folosit incapsulare(fiecare clasa are acces doar la parametrii sai 
     string nume;
     string functie;
     double salariu;
+    string data;
     string ora_inceput, ora_sfarsit;
 
 public:
-    Angajat(string nume, string functie, double salariu, string ora_inceput, string ora_sfarsit)
+    Angajat(string nume, string functie, double salariu, string data, string ora_inceput, string ora_sfarsit)
     {
         this->nume = nume;
         this->functie = functie;
         this->salariu = salariu;
+        this->data = data;
         this->ora_inceput = ora_inceput;
         this->ora_sfarsit = ora_sfarsit;
     }
@@ -23,9 +25,19 @@ public:
     {
         cout << "Nume: " << nume << endl;
         cout << "Functie: " << functie << endl;
-        cout << "Salariu: " << salariu << endl;
+        cout << "Salariu/ora: " << salariu << endl;
+        cout << "Data turei: " << data << endl;
         cout << "Ora inceput: " << ora_inceput << endl;
         cout << "Ora sfarsit: " << ora_sfarsit << endl;
+    }
+
+    void setData(string data)
+    {
+        this->data = data;
+    }
+    string getData()
+    {
+        return data;
     }
     void setNume(string nume)//am folosit incapsulare(folosesc setter si getter pentru a accesa parametrii privati)
     {
