@@ -1,0 +1,110 @@
+#include <iostream>
+#include <string>
+#include <fstream>
+#include <vector>
+#include <algorithm>
+#include <limits>
+#include <chrono>
+#include <iomanip>
+#include "management/importCSV.cpp"
+
+using namespace std;
+
+void adaugaProdus(Cafenea &cafenea, const string &nume);
+void stergeProdus(Cafenea &cafenea, const string &nume);
+void verificCantitateProdus(Cafenea &cafenea, const string &nume);
+
+void gestionareProduse(Cafenea &cafenea)
+{
+    int optiuneProdus;
+    string nume;
+    cout << "Introduceti numele produsului: ";
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    getline(cin, nume);
+
+    cout << "1. Adaugare produs" << endl;
+    cout << "2. Stergere produs" << endl;
+    cout << "3. Verificare cantitate produs" << endl;
+    cout << "4. Inapoi" << endl;
+
+    cout << "Optiunea dvs: ";
+    cin >> optiuneProdus;
+
+    switch (optiuneProdus)
+    {
+    case 1:
+        adaugaProdus(cafenea, nume);
+        break;
+    case 2:
+        stergeProdus(cafenea, nume);
+        break;
+    case 3:
+        verificCantitateProdus(cafenea, nume);
+        break;
+    case 4:
+        cout << "Inapoi la meniul principal." << endl;
+        break;
+    default:
+        cout << "Optiune invalida!" << endl;
+        break;
+    }
+}
+void adaugaProdus(Cafenea &cafenea, const string &nume)
+{
+    if (cafenea.getStoc().find(nume) != cafenea.getStoc().end())
+    {
+        cout << "Produsul exista deja!" << endl;
+    }
+    else
+    {
+        string categorie;
+        cout << "Introduceti categoria produsului: ";
+        cin >> categorie;
+        double pret;
+        cout << "Introduceti pretul produsului: ";
+        cin >> pret;
+        int cantitate;
+        cout << "Introduceti cantitatea produsului: ";
+        cin >> cantitate;
+
+        cafenea.getPreturi()[nume] = pret;
+        cafenea.getStoc()[nume] = cantitate;
+
+        try
+        {
+            Produs produs = *ProdusFactory::creeazaProdus(categorie, nume, pret, cantitate);
+            cafenea.adaugaProdus(produs);
+            cout << "Produs adaugat cu succes!" << endl;
+        }
+        catch (const invalid_argument &e)
+        {
+            cout << "Eroare la crearea produsului: " << e.what() << endl;
+        }
+    }
+}
+
+void stergeProdus(Cafenea &cafenea, const string &nume)
+{
+    if (cafenea.getStoc().find(nume) == cafenea.getStoc().end())
+    {
+        cout << "Produsul nu exista!" << endl;
+    }
+    else
+    {
+        cafenea.stergeProdus(nume);
+        cout << "Produs sters cu succes!" << endl;
+    }
+}
+
+void verificCantitateProdus(Cafenea &cafenea, const string &nume)
+{
+    if (cafenea.getStoc().find(nume) == cafenea.getStoc().end())
+    {
+        cout << "Produsul nu exista!" << endl;
+    }
+    else
+    {
+        cout << "Cantitatea produsului " << nume << " este: " << cafenea.getStoc()[nume] << "." << endl;
+    }
+    return;
+}

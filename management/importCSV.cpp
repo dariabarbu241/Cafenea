@@ -10,6 +10,7 @@
 
 using namespace std;
 
+#pragma once
 void importAngajati(Cafenea &cafenea)
 {
     ifstream file("angajati.csv");
