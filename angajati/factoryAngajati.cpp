@@ -11,7 +11,7 @@ public:
                                     const string& ora_inceput, const string& ora_sfarsit) {
         if (functie == "Barista") {
             return new Barista(nume, data, ora_inceput, ora_sfarsit);
-        } else if (functie == "Ospatar") {
+        } else if (functie == "Ospatar" || functie == "Waiter") {
             return new Ospatar(nume, data, ora_inceput, ora_sfarsit);
         } else if (functie == "Manager") {
             return new Manager(nume, data, ora_inceput, ora_sfarsit);

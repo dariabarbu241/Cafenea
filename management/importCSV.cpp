@@ -11,9 +11,9 @@
 using namespace std;
 
 #pragma once
-void importAngajati(Cafenea &cafenea)
+void importAngajati(Cafenea &cafenea, const string &filePath)
 {
-    ifstream file("angajati.csv");
+    ifstream file(filePath);
     string line;
     vector<Angajat> angajati; // vector pentru a stoca angajatii
 
@@ -50,9 +50,9 @@ void importAngajati(Cafenea &cafenea)
     cafenea.setAngajati(angajati);
 }
 
-void importProduse(Cafenea &cafenea)
+void importProduse(Cafenea &cafenea, const string &filePath)
 {
-    ifstream file("produse.csv");
+    ifstream file(filePath);
     string line;
     vector<Produs> produse; // vector pentru a stoca produse
 
@@ -103,9 +103,9 @@ void importProduse(Cafenea &cafenea)
     cafenea.setProduse(produse);
 }
 
-void importComenzi(Cafenea &cafenea)
+void importComenzi(Cafenea &cafenea, const string &filePath)
 {
-    ifstream file("comenzi.csv");
+    ifstream file(filePath);
     string line;
 
     if (!file.is_open())
@@ -191,9 +191,9 @@ void importComenzi(Cafenea &cafenea)
     cafenea.setComenzi(comenzi); // adaug comenzile in cafenea
 }
 
-void importEvenimente(Cafenea &cafenea)
+void importEvenimente(Cafenea &cafenea, const string &filePath)
 {
-    ifstream file("evenimente.csv");
+    ifstream file(filePath);
     string line;
 
     if (!file.is_open())

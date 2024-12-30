@@ -60,4 +60,10 @@ public:
     {
         this->pretTotal = pretTotal;
     }
+
+    string getData()
+    {
+        return data;
+    }
+     
 };

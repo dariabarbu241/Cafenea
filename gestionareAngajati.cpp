@@ -16,7 +16,16 @@ void afiseazaSalariuAngajat(Cafenea &cafenea, const string &nume);
 void afiseazaFunctieAngajat(Cafenea &cafenea, const string &nume);
 void afiseazaProgramAngajat(Cafenea &cafenea, const string &nume);
 
-bool angajatExista(vector<Angajat> &angajati, string &nume)
+bool angajatExista(vector<Angajat> &angajati, string &nume, string &data)
+{
+    return std::find_if(angajati.begin(), angajati.end(),
+                        [&nume, &data](Angajat &angajat)
+                        {
+                            return angajat.getNume() == nume && angajat.getData() == data;
+                        }) != angajati.end();
+}
+
+bool angajatExistaNume(vector<Angajat> &angajati, string &nume)
 {
     return std::find_if(angajati.begin(), angajati.end(),
                         [&nume](Angajat &angajat)
@@ -70,19 +79,20 @@ void gestionareAngajati(Cafenea &cafenea)
 }
 
 void adaugaAngajat(Cafenea &cafenea, const string &nume)
-{
-    if (angajatExista(cafenea.getAngajati(), const_cast<string &>(nume)))
+{   
+    string data;
+    cout << "Introduceti data turei: ";
+    cin >> data;
+    if (angajatExista(cafenea.getAngajati(), const_cast<string &>(nume), data))
     {
         cout << "Angajatul exista deja!" << endl;
     }
     else
     {
-        string functie, data, ora_inceput, ora_sfarsit;
+        string functie, ora_inceput, ora_sfarsit;
         cout << "Introduceti functia angajatului: ";
         cin >> functie;
         cout << "Introduceti ora de inceput a programului: ";
-        cin >> data;
-        cout << "Introduceti data turei: ";
         cin >> ora_inceput;
         cout << "Introduceti ora de sfarsit a programului: ";
         cin >> ora_sfarsit;
@@ -90,12 +100,24 @@ void adaugaAngajat(Cafenea &cafenea, const string &nume)
         Angajat angajat = *AngajatFactory::creeazaAngajat(nume, functie, data, ora_inceput, ora_sfarsit);
         cafenea.adaugaAngajat(angajat);
         cout << "Angajat adaugat cu succes!" << endl;
+        string path = cafenea.getOras() + "/" + cafenea.getOras() + "_angajati.csv";
+        ofstream fisierAngajati(path, ios::app); 
+        if (fisierAngajati.is_open())
+        {
+            fisierAngajati << nume << "," << functie << "," << data << "," << ora_inceput << "," << ora_sfarsit << "\n";
+            fisierAngajati.close();
+            cout << "Angajatul a fost adaugat si in fisierul CSV!" << endl;
+        }
+        else
+        {
+            cerr << "Eroare la deschiderea fisierului angajati.csv!" << endl;
+        }
     }
 }
 
 void stergeAngajat(Cafenea &cafenea, const string &nume)
-{
-    if (!angajatExista(cafenea.getAngajati(), const_cast<string &>(nume)))
+{   
+    if (!angajatExistaNume(cafenea.getAngajati(), const_cast<string &>(nume)))
     {
         cout << "Angajatul nu exista!" << endl;
     }
@@ -107,22 +129,25 @@ void stergeAngajat(Cafenea &cafenea, const string &nume)
 }
 
 void afiseazaSalariuAngajat(Cafenea &cafenea, const string &nume)
-{
-    if (!angajatExista(cafenea.getAngajati(), const_cast<string &>(nume)))
+{   
+    string data;
+    cout << "Introduceti data turei: ";
+    cin >> data;
+    if (!angajatExista(cafenea.getAngajati(), const_cast<string &>(nume), data))
     {
-        cout << "Angajatul nu exista!" << endl;
+        cout << "Angajatul nu exista sau nu a lucrat in acea zi!" << endl;
     }
     else
     {
-        Angajat angajat = cafenea.findAngajat(nume); // presupunem că getAngajat returnează referință
+        Angajat angajat = cafenea.findAngajat(nume);
         cout << "Salariul pe ora al angajatului " << nume << " este: " << angajat.getSalariu() << " lei." << endl;
     }
     return;
 }
 
 void afiseazaFunctieAngajat(Cafenea &cafenea, const string &nume)
-{
-    if (!angajatExista(cafenea.getAngajati(), const_cast<string &>(nume)))
+{   
+    if (!angajatExistaNume(cafenea.getAngajati(), const_cast<string &>(nume)))
     {
         cout << "Angajatul nu exista!" << endl;
     }
@@ -135,10 +160,14 @@ void afiseazaFunctieAngajat(Cafenea &cafenea, const string &nume)
 }
 
 void afiseazaProgramAngajat(Cafenea &cafenea, const string &nume)
-{
-    if (!angajatExista(cafenea.getAngajati(), const_cast<string &>(nume)))
+{   
+    cout<< "Introduceti data pentru care doriti sa afisati programul angajatului: ";
+    string data;
+    cin >> data;
+
+    if (!angajatExista(cafenea. getAngajati(), const_cast<string &>(nume), data))
     {
-        cout << "Angajatul nu exista!" << endl;
+        cout << "Angajatul nu exista sau nu a lucrat in acea zi!" << endl;
     }
     else
     {

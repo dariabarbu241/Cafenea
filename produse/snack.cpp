@@ -4,18 +4,18 @@ using namespace std;
 
 class Snack: public Produs{
     private:
-        bool post; //daca este de post sau nu
+        bool vegan; //daca este vegan sau nu
     public:
         Snack(string nume, string tip, double pret, int cantitate): Produs(nume, "Ceai", pret, cantitate)
         {
-            this->post = post;
+            this->vegan = vegan;
         }
-        void setPost(bool post)
+        void setvegan(bool vegan)
         {
-            this->post = post;
+            this->vegan = vegan;
         }
-        bool getPost()
+        bool getvegan()
         {
-            return post;
+            return vegan;
         }
 };

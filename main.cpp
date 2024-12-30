@@ -26,6 +26,30 @@ void afiseazaMeniuPrincipal(vector<Cafenea> &cafenele)
     cout << "Optiunea dvs: ";
 }
 
+void importDateCafeneaRo(const string &oras, Cafenea &cafenea) {
+    string angajatiFile = oras + "/" + oras + "_angajati.csv"; //Bucuresti/Bucuresti_angajati.csv
+    string produseFile = oras + "/" + oras + "_produse.csv";
+    string comenziFile = oras + "/" + oras + "_comenzi.csv";
+    string evenimenteFile = oras + "/" + oras + "_evenimente.csv";
+
+    importAngajati(cafenea, angajatiFile); //angajatiFile
+    importProduse(cafenea, produseFile);
+    importComenzi(cafenea, comenziFile);
+    importEvenimente(cafenea, evenimenteFile);
+}
+
+void importDateCafeneaEng(const string &oras, Cafenea &cafenea) {
+    string angajatiFile = oras + "/" + oras + "_employees.csv";
+    string produseFile = oras + "/" + oras + "_products.csv";
+    string comenziFile = oras + "/" + oras + "_orders.csv";
+    string evenimenteFile = oras + "/" + oras + "_events.csv";
+
+    importAngajati(cafenea, angajatiFile);
+    importProduse(cafenea, produseFile);
+    importComenzi(cafenea, comenziFile);
+    importEvenimente(cafenea, evenimenteFile);
+}
+
 int main()
 {
     vector<Cafenea> cafenele(5);
@@ -34,11 +58,6 @@ int main()
     cafenele[2] = Cafenea("Iasi");
     cafenele[3] = Cafenea("Timisoara");
     cafenele[4] = Cafenea("Brasov");
-
-    importAngajati(cafenele[0]);
-    importProduse(cafenele[0]);
-    importComenzi(cafenele[0]);
-    importEvenimente(cafenele[0]);
 
     afiseazaMeniuPrincipal(cafenele);
 
@@ -51,11 +70,26 @@ int main()
         return 0;
     }
 
-        Cafenea &cafeneaSelectata = cafenele[optiuneOras];
+    Cafenea &cafeneaSelectata = cafenele[optiuneOras];
+
+    string limba;
+    cout << "Selectati limba: (ro/eng)" << endl;
+    cout << "Optiunea dvs: ";
+    cin >> limba;
+    if (limba == "ro") {
+        importDateCafeneaRo(cafeneaSelectata.getOras(), cafeneaSelectata);
+    } else if (limba == "eng") {
+        importDateCafeneaEng(cafeneaSelectata.getOras(), cafeneaSelectata);
+    } else {
+        cout << "Limba selectata nu este disponibila!" << endl;
+        return 0;
+    }
+
     while (true)
     {
         int optiuneInfo;
-        cout << "Ati selectat cafeneaua din " << cafeneaSelectata.getOras() << ". Ce informatii v-ar interesa?" << endl;
+        cout << "Ati selectat cafeneaua din " << cafeneaSelectata.getOras()
+             << ". Ce informatii v-ar interesa?" << endl;
         cout << "1. Gestionarea angajatilor" << endl;
         cout << "2. Stocuri si produse" << endl;
         cout << "3. Comenzi si costuri" << endl;

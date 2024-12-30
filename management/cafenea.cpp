@@ -27,7 +27,7 @@ public:
     }
     Cafenea(string oras)
     {
-        this->oras = oras;  //atribui orașul primit ca parametru
+        this->oras = oras;//atribui orasul primit ca parametru
     }
 
     void setAngajati(vector<Angajat> angajati)
