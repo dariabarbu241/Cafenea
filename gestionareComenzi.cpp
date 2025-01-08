@@ -135,7 +135,7 @@ void adaugaComanda(Cafenea &cafenea)
     // cream comanda
     Comanda comanda = Comanda(numeClient, dataComanda, produseComandateObj);
 
-    ofstream file("comenzi.csv", ios::app); // adaug in fisier
+    ofstream file(cafenea.getOras() + "/" + cafenea.getOras() + "_comenzi.csv", ios::app); // adaug in fisier
     if (file.is_open())
     {
         file << "\n"

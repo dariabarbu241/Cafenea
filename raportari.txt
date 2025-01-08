@@ -87,3 +87,143 @@ Comenzi inregistrate in data de 2024-12-24:
 Salarii angajati: 400.00 RON
 Profit: 1952.50 RON
 
+Raportul pentru cafenea din Bucuresti din data de 2024-12-21 este:
+Eveniment: Ziua Cafelei | Venituri: 4300.00 RON
+Total venituri: 4344.00 RON
+
+Angajati care au lucrat in data de 2024-12-21:
+- Maria Vasilescu | Ore lucrate: 8.00 | Salariu per ora: 30.00 RON
+- Adriana Ionescu | Ore lucrate: 10.00 | Salariu per ora: 50.00 RON
+- Marius Pop | Ore lucrate: 9.00 | Salariu per ora: 30.00 RON
+
+Comenzi inregistrate in data de 2024-12-21:
+- Client: Ana Pop | Produse comandate: Ceai verde, Croissant cu unt | Total: 5.00 RON
+- Client: Victor Radu | Produse comandate: Ceai negru, Sandwich cu sunca | Total: 7.50 RON
+- Client: Ana Pop | Produse comandate: Ceai verde, Croissant cu unt | Total: 5.00 RON
+- Client: Victor Radu | Produse comandate: Ceai negru, Sandwich cu sunca | Total: 7.50 RON
+- Client: Marius Pop | Produse comandate: Latte, Croissant cu unt | Total: 6.50 RON
+- Client: Ioana Tudor | Produse comandate: Ceai negru, Sandwich vegetarian | Total: 7.00 RON
+- Client: Ovidiu Enache | Produse comandate: Espresso, Croissant cu ciocolata | Total: 5.50 RON
+
+Salarii angajati: 1010.00 RON
+Profit: 3334.00 RON
+
+Raportul pentru cafenea din Bucuresti din data de 2024-06-20 este:
+Eveniment: Ziua Cafelei | Venituri: 4300.00 RON
+Total venituri: 4300.00 RON
+
+Angajati care au lucrat in data de 2024-06-20:
+
+Comenzi inregistrate in data de 2024-06-20:
+Nu au fost inregistrate comenzi in aceasta zi.
+
+Salarii angajati: 0.00 RON
+Profit: 4300.00 RON
+
+Raportul pentru cafenea din Cluj-Napoca din data de 2024-12-24 este:
+Eveniment: Ziua Cafelei | Venituri: 4300.00 RON
+Total venituri: 4352.50 RON
+
+Angajati care au lucrat in data de 2024-12-24:
+- George Ilie | Ore lucrate: 8.00 | Salariu per ora: 30.00 RON
+- Laura Voicu | Ore lucrate: 8.00 | Salariu per ora: 20.00 RON
+
+Comenzi inregistrate in data de 2024-12-24:
+- Client: Daria Barbu | Produse comandate: Ceai verde, Sandwich vegetarian | Total: 6.50 RON
+- Client: Daria Barbu | Produse comandate: Latte | Total: 3.50 RON
+- Client: Daria Barbu | Produse comandate: Espresso | Total: 2.00 RON
+- Client: Daria Barbu | Produse comandate: Latte | Total: 3.50 RON
+- Client: Daria Barbu | Produse comandate: Ceai verde, Sandwich vegetarian | Total: 6.50 RON
+- Client: Daria Barbu | Produse comandate: Ceai verde, Sandwich vegetarian | Total: 6.50 RON
+- Client: Daria Barbu | Produse comandate: Latte | Total: 3.50 RON
+- Client: Daria Barbu | Produse comandate: Espresso | Total: 2.00 RON
+- Client: Daria Barbu | Produse comandate: Latte | Total: 3.50 RON
+- Client: Daria Barbu | Produse comandate: Ceai verde, Sandwich vegetarian | Total: 6.50 RON
+- Client: Laura Voicu | Produse comandate: Ceai verde, Sandwich vegetarian | Total: 6.50 RON
+- Client: Elena Radu | Produse comandate: Latte, Briosa cu afine | Total: 6.00 RON
+- Client: Ana Popescu | Produse comandate: Cappuccino, Prajitura cu ciocolata | Total: 7.00 RON
+
+Salarii angajati: 400.00 RON
+Profit: 3952.50 RON
+
+Raportul pentru cafenea din Bucuresti din data de 2024-12-21 este:
+Eveniment: Ziua Cafelei | Venituri: 4325.00 RON
+Total venituri: 4369.00 RON
+
+Angajati care au lucrat in data de 2024-12-21:
+- Maria Vasilescu | Ore lucrate: 8.00 | Salariu per ora: 30.00 RON
+- Adriana Ionescu | Ore lucrate: 10.00 | Salariu per ora: 50.00 RON
+- Marius Pop | Ore lucrate: 9.00 | Salariu per ora: 30.00 RON
+
+Comenzi inregistrate in data de 2024-12-21:
+- Client: Ana Pop | Produse comandate: Ceai verde, Croissant cu unt | Total: 5.00 RON
+- Client: Victor Radu | Produse comandate: Ceai negru, Sandwich cu sunca | Total: 7.50 RON
+- Client: Ana Pop | Produse comandate: Ceai verde, Croissant cu unt | Total: 5.00 RON
+- Client: Victor Radu | Produse comandate: Ceai negru, Sandwich cu sunca | Total: 7.50 RON
+- Client: Marius Pop | Produse comandate: Latte, Croissant cu unt | Total: 6.50 RON
+- Client: Ioana Tudor | Produse comandate: Ceai negru, Sandwich vegetarian | Total: 7.00 RON
+- Client: Ovidiu Enache | Produse comandate: Espresso, Croissant cu ciocolata | Total: 5.50 RON
+
+Salarii angajati: 1010.00 RON
+Profit: 3359.00 RON
+
+Raportul pentru cafenea din Bucuresti din data de 2024-12-21 este:
+Eveniment: Ziua Cafelei | Venituri: 4350.00 RON
+Total venituri: 4394.00 RON
+
+Angajati care au lucrat in data de 2024-12-21:
+- Maria Vasilescu | Ore lucrate: 8.00 | Salariu per ora: 30.00 RON
+- Adriana Ionescu | Ore lucrate: 10.00 | Salariu per ora: 50.00 RON
+- Marius Pop | Ore lucrate: 9.00 | Salariu per ora: 30.00 RON
+
+Comenzi inregistrate in data de 2024-12-21:
+- Client: Ana Pop | Produse comandate: Ceai verde, Croissant cu unt | Total: 5.00 RON
+- Client: Victor Radu | Produse comandate: Ceai negru, Sandwich cu sunca | Total: 7.50 RON
+- Client: Ana Pop | Produse comandate: Ceai verde, Croissant cu unt | Total: 5.00 RON
+- Client: Victor Radu | Produse comandate: Ceai negru, Sandwich cu sunca | Total: 7.50 RON
+- Client: Marius Pop | Produse comandate: Latte, Croissant cu unt | Total: 6.50 RON
+- Client: Ioana Tudor | Produse comandate: Ceai negru, Sandwich vegetarian | Total: 7.00 RON
+- Client: Ovidiu Enache | Produse comandate: Espresso, Croissant cu ciocolata | Total: 5.50 RON
+
+Salarii angajati: 1010.00 RON
+Profit: 3384.00 RON
+
+Raportul pentru cafenea din Bucuresti din data de 2025-02-02 este:
+Eveniment: Ziua Cafelei | Venituri: 4350.00 RON
+Total venituri: 4350.00 RON
+
+Angajati care au lucrat in data de 2025-02-02:
+- Barbu Daria | Ore lucrate: 8.00 | Salariu per ora: 20.00 RON
+
+Comenzi inregistrate in data de 2025-02-02:
+Nu au fost inregistrate comenzi in aceasta zi.
+
+Salarii angajati: 160.00 RON
+Profit: 4190.00 RON
+
+Raportul pentru cafenea din Bucuresti din data de 2024-12-24 este:
+Eveniment: Ziua Cafelei | Venituri: 4350.00 RON
+Total venituri: 4402.50 RON
+
+Angajati care au lucrat in data de 2024-12-24:
+- George Ilie | Ore lucrate: 8.00 | Salariu per ora: 30.00 RON
+- Laura Voicu | Ore lucrate: 8.00 | Salariu per ora: 20.00 RON
+
+Comenzi inregistrate in data de 2024-12-24:
+- Client: Daria Barbu | Produse comandate: Ceai verde, Sandwich vegetarian | Total: 6.50 RON
+- Client: Daria Barbu | Produse comandate: Latte | Total: 3.50 RON
+- Client: Daria Barbu | Produse comandate: Espresso | Total: 2.00 RON
+- Client: Daria Barbu | Produse comandate: Latte | Total: 3.50 RON
+- Client: Daria Barbu | Produse comandate: Ceai verde, Sandwich vegetarian | Total: 6.50 RON
+- Client: Daria Barbu | Produse comandate: Ceai verde, Sandwich vegetarian | Total: 6.50 RON
+- Client: Daria Barbu | Produse comandate: Latte | Total: 3.50 RON
+- Client: Daria Barbu | Produse comandate: Espresso | Total: 2.00 RON
+- Client: Daria Barbu | Produse comandate: Latte | Total: 3.50 RON
+- Client: Daria Barbu | Produse comandate: Ceai verde, Sandwich vegetarian | Total: 6.50 RON
+- Client: Laura Voicu | Produse comandate: Ceai verde, Sandwich vegetarian | Total: 6.50 RON
+- Client: Elena Radu | Produse comandate: Latte, Briosa cu afine | Total: 6.00 RON
+- Client: Ana Popescu | Produse comandate: Cappuccino, Prajitura cu ciocolata | Total: 7.00 RON
+
+Salarii angajati: 400.00 RON
+Profit: 4002.50 RON
+
