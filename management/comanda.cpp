@@ -41,12 +41,12 @@ public:
         return numeClient;
     }
 
-    vector<Produs> getProduse()  // Returnăm vectorul de produse direct
+    vector<Produs> getProduse()  // returnam vectorul de produse direct
     {
         return produse;
     }
 
-    void setProduse(vector<Produs> produse)  // Setăm vectorul de produse direct
+    void setProduse(vector<Produs> produse)  // setam vectorul de produse direct
     {
         this->produse = produse;
     }

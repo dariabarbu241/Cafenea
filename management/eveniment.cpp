@@ -106,6 +106,4 @@ class Eveniment
     {
         this->numeInvitat = numeInvitat;
     }
-
-
 };

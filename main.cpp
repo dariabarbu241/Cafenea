@@ -15,6 +15,7 @@
 
 using namespace std;
 
+// afiseaza meniul principal pentru selectarea orasului
 void afiseazaMeniuPrincipal(vector<Cafenea> &cafenele)
 {
     cout << "Bine ati venit la cafeneaua DariaPan!" << endl;
@@ -26,18 +27,20 @@ void afiseazaMeniuPrincipal(vector<Cafenea> &cafenele)
     cout << "Optiunea dvs: ";
 }
 
+// importeaza datele (fisiere in limba romana)
 void importDateCafeneaRo(const string &oras, Cafenea &cafenea) {
-    string angajatiFile = oras + "/" + oras + "_angajati.csv"; //Bucuresti/Bucuresti_angajati.csv
+    string angajatiFile = oras + "/" + oras + "_angajati.csv"; // Ex: Bucuresti/Bucuresti_angajati.csv
     string produseFile = oras + "/" + oras + "_produse.csv";
     string comenziFile = oras + "/" + oras + "_comenzi.csv";
     string evenimenteFile = oras + "/" + oras + "_evenimente.csv";
 
-    importAngajati(cafenea, angajatiFile); //angajatiFile
-    importProduse(cafenea, produseFile);
-    importComenzi(cafenea, comenziFile);
-    importEvenimente(cafenea, evenimenteFile);
+    importAngajati(cafenea, angajatiFile); // Importeaza angajatii
+    importProduse(cafenea, produseFile); // Importeaza produsele
+    importComenzi(cafenea, comenziFile); // Importeaza comenzile
+    importEvenimente(cafenea, evenimenteFile); // Importeaza evenimentele
 }
 
+// importeaza datele (fisiere in limba engleza)
 void importDateCafeneaEng(const string &oras, Cafenea &cafenea) {
     string angajatiFile = oras + "/" + oras + "_employees.csv";
     string produseFile = oras + "/" + oras + "_products.csv";
@@ -52,6 +55,7 @@ void importDateCafeneaEng(const string &oras, Cafenea &cafenea) {
 
 int main()
 {
+    // creeaza lista de cafenele
     vector<Cafenea> cafenele(5);
     cafenele[0] = Cafenea("Bucuresti");
     cafenele[1] = Cafenea("Cluj-Napoca");
@@ -59,11 +63,13 @@ int main()
     cafenele[3] = Cafenea("Timisoara");
     cafenele[4] = Cafenea("Brasov");
 
+    // afiseaza meniul pentru alegerea orasului
     afiseazaMeniuPrincipal(cafenele);
 
     int optiuneOras;
     cin >> optiuneOras;
 
+    // verifica validitatea orasului ales
     if (optiuneOras < 0 || optiuneOras >= cafenele.size())
     {
         cout << "Optiune invalida pentru oras!" << endl;
@@ -72,19 +78,21 @@ int main()
 
     Cafenea &cafeneaSelectata = cafenele[optiuneOras];
 
+    // selecteaza limba
     string limba;
     cout << "Selectati limba: (ro/eng)" << endl;
     cout << "Optiunea dvs: ";
     cin >> limba;
     if (limba == "ro") {
-        importDateCafeneaRo(cafeneaSelectata.getOras(), cafeneaSelectata);
+        importDateCafeneaRo(cafeneaSelectata.getOras(), cafeneaSelectata); // Import date in romana
     } else if (limba == "eng") {
-        importDateCafeneaEng(cafeneaSelectata.getOras(), cafeneaSelectata);
+        importDateCafeneaEng(cafeneaSelectata.getOras(), cafeneaSelectata); // Import date in engleza
     } else {
         cout << "Limba selectata nu este disponibila!" << endl;
         return 0;
     }
 
+    // meniu principal al cafenelei
     while (true)
     {
         int optiuneInfo;
@@ -102,22 +110,22 @@ int main()
         switch (optiuneInfo)
         {
         case 1:
-            gestionareAngajati(cafeneaSelectata);
+            gestionareAngajati(cafeneaSelectata); // Gestionare angajati
             break;
         case 2:
-            gestionareProduse(cafeneaSelectata);
+            gestionareProduse(cafeneaSelectata); // Gestionare produse
             break;
         case 3:
-            gestionareComenzi(cafeneaSelectata);
+            gestionareComenzi(cafeneaSelectata); // Gestionare comenzi
             break;
         case 4:
-            gestionareEvenimente(cafeneaSelectata);
+            gestionareEvenimente(cafeneaSelectata); // Gestionare evenimente
             break;
         case 5:
-            generareRaport(cafeneaSelectata);
+            generareRaport(cafeneaSelectata); // Generare raport
             break;
         case 6:
-            cout << "La revedere!" << endl;
+            cout << "La revedere!" << endl; // Iesire din program
             return 0;
             break;
         default:

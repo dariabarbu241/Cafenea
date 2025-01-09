@@ -17,6 +17,7 @@ void adaugaEveniment(Cafenea &cafenea);
 void calculareProfitEv(Cafenea &cafenea);
 void cumparaBilet(Cafenea &cafenea);
 
+// functie pentru gestionarea evenimentelor
 void gestionareEvenimente(Cafenea &cafenea)
 {
     int optiuneEveniment;
@@ -32,22 +33,23 @@ void gestionareEvenimente(Cafenea &cafenea)
     switch (optiuneEveniment)
     {
     case 1:
-        afisareEvenimente(cafenea);
+        afisareEvenimente(cafenea); // afiseaza evenimente
         break;
     case 2:
-        adaugaEveniment(cafenea);
+        adaugaEveniment(cafenea); // adauga eveniment
         break;
     case 3:
-        calculareProfitEv(cafenea);
+        calculareProfitEv(cafenea); // calculeaza profitul
         break;
     case 4:
-        cumparaBilet(cafenea);
+        cumparaBilet(cafenea); // cumpara bilet
     case 5:
         cout << "Inapoi la meniul principal." << endl;
         break;
     }
 }
 
+// afiseaza toate evenimentele inregistrate
 void afisareEvenimente(Cafenea &cafenea)
 {
     for (auto &x : cafenea.getEvenimente())
@@ -62,11 +64,12 @@ void afisareEvenimente(Cafenea &cafenea)
     }
 }
 
+// adauga un eveniment in sistem
 void adaugaEveniment(Cafenea &cafenea)
 {
     string numeEveniment, data, nrParticipantiStr, invitatiSpeciali, costuriStr, pretBiletStr;
     cout << "Introduceti numele evenimentului: ";
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin.ignore(numeric_limits<streamsize>::max(), '\n'); // curata buffer-ul
     getline(cin, numeEveniment);
     cout << "Introduceti data evenimentului (YYYY-MM-DD): ";
     cin >> data;
@@ -80,7 +83,7 @@ void adaugaEveniment(Cafenea &cafenea)
           << setw(2) << setfill('0') << (localTime->tm_mon + 1) << "-" 
           << setw(2) << setfill('0') << localTime->tm_mday;
 
-    if (data < today.str())
+    if (data < today.str()) // daca data este in trecut
     {
         cout << "Evenimentul nu poate fi programat intr-o zi trecuta!" << endl;
         return;
@@ -89,7 +92,7 @@ void adaugaEveniment(Cafenea &cafenea)
     // verific daca exista deja un eveniment in aceeasi zi
     for (auto pair : cafenea.getEvenimente())
     {
-        if (pair.second.getDataEveniment() == data)
+        if (pair.second.getDataEveniment() == data) // daca exista eveniment in aceeasi zi
         {
             cout << "Exista deja un eveniment in ziua selectata!" << endl;
             return;
@@ -108,9 +111,9 @@ void adaugaEveniment(Cafenea &cafenea)
 
     try
     {
-        int nrParticipanti = stoi(nrParticipantiStr);
-        double costuri = stod(costuriStr);
-        double pretBilet = stod(pretBiletStr);
+        int nrParticipanti = stoi(nrParticipantiStr); // converteste nrParticipantiStr in int
+        double costuri = stod(costuriStr); // converteste costuriStr în double
+        double pretBilet = stod(pretBiletStr); // converteste pretBiletStr în double
 
         // adaugare eveniment in memorie
         Eveniment eveniment(numeEveniment, data, nrParticipanti, invitatiSpeciali, pretBilet, costuri);
@@ -119,13 +122,13 @@ void adaugaEveniment(Cafenea &cafenea)
         // adaugare eveniment in fisier
         string filePath = cafenea.getOras() + "/" + cafenea.getOras() + "_evenimente.csv";
         ofstream file(filePath, ios::app);
-        if (!file.is_open())
+        if (!file.is_open()) 
         {
             cout << "Nu am putut deschide fisierul pentru evenimente: " << filePath << endl;
             return;
         }
 
-        file << numeEveniment << "," << data << "," << nrParticipanti << ","
+        file << numeEveniment << "," << data << "," << nrParticipanti << "," 
              << invitatiSpeciali << "," << pretBilet << "," << costuri << "\n";
         file.close();
 
@@ -137,6 +140,7 @@ void adaugaEveniment(Cafenea &cafenea)
     }
 }
 
+// calculeaza profitul unui eveniment
 void calculareProfitEv(Cafenea &cafenea)
 {
     string numeEveniment;
@@ -144,34 +148,35 @@ void calculareProfitEv(Cafenea &cafenea)
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     getline(cin, numeEveniment);
 
-    if (cafenea.getEvenimente().find(numeEveniment) != cafenea.getEvenimente().end())
+    if (cafenea.getEvenimente().find(numeEveniment) != cafenea.getEvenimente().end()) // daca evenimentul exista
     {
         Eveniment eveniment = cafenea.getEvenimente()[numeEveniment];
 
-        auto now = std::chrono::system_clock::now();//data curenta
+        auto now = std::chrono::system_clock::now(); // obtine data curenta
         std::time_t now_time = std::chrono::system_clock::to_time_t(now);
         std::tm *now_tm = std::localtime(&now_time);
 
         std::ostringstream currentDateStream;
-        currentDateStream << std::put_time(now_tm, "%Y-%m-%d");
+        currentDateStream << std::put_time(now_tm, "%Y-%m-%d"); // formateaza data curenta
         std::string currentDate = currentDateStream.str();
 
         // Compară datele
-        if (eveniment.getDataEveniment() > currentDate)
+        if (eveniment.getDataEveniment() > currentDate) // daca evenimentul nu a avut loc inca
         {
             cout << "Evenimentul " << numeEveniment << " nu a avut loc inca!" << endl;
             return;
         }
 
-        double profit = eveniment.getPretBilet() * eveniment.getnrParticipanti() - eveniment.getCosturi();
+        double profit = eveniment.getPretBilet() * eveniment.getnrParticipanti() - eveniment.getCosturi(); // calculeaza profitul
         cout << "Profitul evenimentului " << numeEveniment << " este: " << profit << " lei." << endl;
     }
     else
     {
-        cout << "Evenimentul nu exista!" << endl;
+        cout << "Evenimentul nu exista!" << endl; // daca evenimentul nu exista
     }
 }
 
+// cumpara un bilet pentru un eveniment
 void cumparaBilet(Cafenea &cafenea)
 {
     string numeEveniment;
@@ -179,19 +184,20 @@ void cumparaBilet(Cafenea &cafenea)
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     getline(cin, numeEveniment);
 
-    if (cafenea.getEvenimente().find(numeEveniment) != cafenea.getEvenimente().end())
+    if (cafenea.getEvenimente().find(numeEveniment) != cafenea.getEvenimente().end()) // daca evenimentul exista
     {
         Eveniment &eveniment = cafenea.getEvenimente()[numeEveniment];
         int nrParticipanti = eveniment.getnrParticipanti();
-        eveniment.setnrParticipanti(nrParticipanti + 1);
-        eveniment.setProfit(eveniment.getProfit() + eveniment.getPretBilet());
+        eveniment.setnrParticipanti(nrParticipanti + 1); // incrementeaza nr de participanti
+        eveniment.setProfit(eveniment.getProfit() + eveniment.getPretBilet()); // actualizeaza profitul
         cout << "Bilet cumparat cu succes!" << endl;
 
-        string path = cafenea.getOras() + "/"+ cafenea.getOras() + "_evenimente.csv";
+        // actualizeaza fisierul CSV cu noile date
+        string path = cafenea.getOras() + "/" + cafenea.getOras() + "_evenimente.csv";
         ofstream fout(path);
         if (fout.is_open())
         {
-            for (const auto &pair : cafenea.getEvenimente())
+            for (const auto &pair : cafenea.getEvenimente()) // scrie toate evenimentele in fisier
             {
                 Eveniment e = pair.second;
                 fout << e.getNumeEveniment() << ","
@@ -201,7 +207,7 @@ void cumparaBilet(Cafenea &cafenea)
                      << e.getPretBilet() << ","
                      << e.getCosturi() << "\n";
             }
-            fout.close();
+            fout.close(); // inchide fisierul
         }
         else
         {
@@ -210,6 +216,6 @@ void cumparaBilet(Cafenea &cafenea)
     }
     else
     {
-        cout << "Evenimentul nu exista!" << endl;
+        cout << "Evenimentul nu exista!" << endl; // daca evenimentul nu exista
     }
 }
